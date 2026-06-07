@@ -13,9 +13,9 @@ router.get('/', taskController.getAllTasks);
 // Status update (accessible by both role controllers, checked at database logic level)
 router.patch('/:id/status', taskController.updateTaskStatus);
 
-// CRUD routes restricted to Admin only
+// CRUD routes
 router.post('/', restrictTo('admin'), taskController.createTask);
-router.put('/:id', restrictTo('admin'), taskController.updateTask);
-router.delete('/:id', restrictTo('admin'), taskController.deleteTask);
+router.put('/:id', restrictTo('admin', 'employee'), taskController.updateTask);
+router.delete('/:id', restrictTo('admin', 'employee'), taskController.deleteTask);
 
 module.exports = router;

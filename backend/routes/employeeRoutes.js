@@ -4,14 +4,13 @@ const employeeController = require('../controllers/employeeController');
 const authMiddleware = require('../middleware/authMiddleware');
 const { restrictTo } = require('../middleware/roleMiddleware');
 
-// Protect all routes under employees to authenticated Admins only
+// Protect all routes under employees
 router.use(authMiddleware);
-router.use(restrictTo('admin'));
 
-router.get('/', employeeController.getAllEmployees);
-router.post('/', employeeController.createEmployee);
-router.put('/:id', employeeController.updateEmployee);
-router.delete('/:id', employeeController.deleteEmployee);
-router.post('/:id/reset-password', employeeController.resetEmployeePassword);
+router.get('/', restrictTo('admin', 'employee'), employeeController.getAllEmployees);
+router.post('/', restrictTo('admin'), employeeController.createEmployee);
+router.put('/:id', restrictTo('admin'), employeeController.updateEmployee);
+router.delete('/:id', restrictTo('admin', 'employee'), employeeController.deleteEmployee);
+router.post('/:id/reset-password', restrictTo('admin'), employeeController.resetEmployeePassword);
 
 module.exports = router;

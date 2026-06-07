@@ -38,6 +38,9 @@ async function loadEmployeeDirectory() {
       const completed = empTasks.filter(t => t.status === 'completed').length;
       const pending = empTasks.length - completed;
 
+      const currentUser = auth.getCurrentUser();
+      const showReset = currentUser && currentUser.role === 'admin';
+
       grid.innerHTML += `
         <div class="card employee-card">
           <div class="emp-card-header" style="display:flex; justify-content:flex-end;">
@@ -59,11 +62,13 @@ async function loadEmployeeDirectory() {
             </div>
           </div>
 
+          ${showReset ? `
           <div style="display:flex; gap:8px; margin-top:14px;">
             <button class="btn btn-secondary btn-sm" style="flex:1; justify-content:center; font-size:11.5px;" onclick="openResetPassword(${emp.id}, '${emp.name}')">
               <i class="ti ti-key"></i> Reset Pass
             </button>
           </div>
+          ` : ''}
         </div>
       `;
     });

@@ -51,18 +51,20 @@ async function login(req, res) {
         return res.status(401).json({ success: false, message: 'Invalid employee credentials.' });
       }
 
+      const userRole = (employee.role && employee.role.toLowerCase() === 'admin') ? 'admin' : 'employee';
+
       const token = signToken({
         id: employee.id,
         email: employee.email,
         name: employee.name,
-        role: 'employee'
+        role: userRole
       });
 
       return res.status(200).json({
         success: true,
         message: 'Employee login successful.',
         token,
-        user: { id: employee.id, name: employee.name, role: 'employee', email: employee.email }
+        user: { id: employee.id, name: employee.name, role: userRole, email: employee.email }
       });
     }
   } catch (err) {

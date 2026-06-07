@@ -7,7 +7,7 @@ let layoutViewMode = 'kanban';
 
 async function loadAdminTasks() {
   try {
-    const res = await apiClient.get('/tasks');
+    const res = await apiClient.get('/tasks?all=true');
     if (!res.success) return;
 
     globalTasksList = res.tasks;

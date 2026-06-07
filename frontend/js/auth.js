@@ -25,13 +25,16 @@ const auth = {
     }
 
     // Role-based Access Gate
-    if (requiredRole && user.role !== requiredRole) {
-      if (user.role === 'admin') {
-        window.location.href = 'admin-dashboard.html';
-      } else {
-        window.location.href = 'employee-dashboard.html';
+    if (requiredRole) {
+      const allowedRoles = Array.isArray(requiredRole) ? requiredRole : [requiredRole];
+      if (!allowedRoles.includes(user.role)) {
+        if (user.role === 'admin') {
+          window.location.href = 'admin-dashboard.html';
+        } else {
+          window.location.href = 'employee-dashboard.html';
+        }
+        return;
       }
-      return;
     }
 
     // On login screen but already authenticated -> Redirect home
